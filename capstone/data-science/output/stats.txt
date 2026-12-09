@@ -1,0 +1,25 @@
+STATISTICAL CHECK (Criterion 4)
+
+1. Trend in weekly volume (scipy.stats.linregress, 21 full weeks,
+   2026-07-19 to 2026-12-06)
+   slope        = +4.55 incidents per week, each week
+   95% CI       = +2.99 to +6.10
+   p-value      = 1.6e-05
+   r-squared    = 0.634
+   mean week    = 538 incidents, so the slope is about 0.8% of an average week
+
+   Plain English: Weekly incidents are rising by about 5 a week
+   (roughly 0.8% of a typical week), and a rise this steady is very unlikely
+   to be chance (p = 1.6e-05). It does not tell us why volume is rising or that
+   it will keep rising, and because the data is synthetic it confirms the growth
+   we planted, not growth in a real operation.
+
+2. Supporting check: network vs printers/labels resolution time
+   (scipy.stats.mannwhitneyu, one-sided, closed incidents)
+   network median         = 17.8 h (n = 1359)
+   printers/labels median = 3.9 h (n = 2270)
+   U = 2594713, p-value = 2.6e-260
+
+   Plain English: Network incidents stay open clearly longer than printer and
+   label incidents (p = 2.6e-260). That is time open, not time an agent
+   spends working, so it does not say network incidents need more agents.

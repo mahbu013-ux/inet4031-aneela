@@ -1,0 +1,17 @@
+STAFFING ARITHMETIC
+Window: weekdays from 2026-11-09 to 2026-12-06 (20 weekdays, last 4 full weeks)
+Inputs: handling time 20 min = 0.333 h per incident (assumed),
+        utilisation 0.75 (assumed), arrival rates measured from the data.
+
+Peak hour (07:00)                       9.80/h x 0.333 h / 0.75 = 4.36 -> 5 agents
+Average staffed hour (06:00-18:00)      7.42/h x 0.333 h / 0.75 = 3.30 -> 4 agents
+Average overnight hour                  1.24/h x 0.333 h / 0.75 = 0.55 -> 1 agent
+Weekend peak hour (08:00)               3.88/h x 0.333 h / 0.75 = 1.72 -> 2 agents
+
+At +20% volume:
+Peak hour (07:00)                      11.76/h x 0.333 h / 0.75 = 5.23 -> 6 agents
+Average staffed hour (06:00-18:00)      8.91/h x 0.333 h / 0.75 = 3.96 -> 4 agents
+Average overnight hour                  1.49/h x 0.333 h / 0.75 = 0.66 -> 1 agent
+Weekend peak hour (08:00)               4.65/h x 0.333 h / 0.75 = 2.07 -> 3 agents
+
+Hours needing the peak headcount today: 07:00, 08:00, 09:00

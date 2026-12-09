@@ -1,0 +1,32 @@
+# TOOL-VERSIONS, captured 2026-12-09 23:32 UTC
+
+$ uname -srm
+Linux 7.0.0-38-generic aarch64
+
+$ python3 --version
+Python 3.14.4
+
+$ /home/aneela/data-science-venv/bin/python --version
+Python 3.14.4
+
+$ /home/aneela/data-science-venv/bin/pip --version
+pip 26.3 from /home/aneela/data-science-venv/lib/python3.14/site-packages/pip (python 3.14)
+
+$ /home/aneela/data-science-venv/bin/python -c 'import pandas,matplotlib,scipy;print("pandas",pandas.__version__,"matplotlib",matplotlib.__version__,"scipy",scipy.__version__)'
+pandas 3.1.2 matplotlib 3.11.2 scipy 1.18.1
+
+$ /home/aneela/data-science-venv/bin/csvlook --version
+csvlook 2.2.0
+
+$ jq --version
+jq-1.8.1
+
+$ kubectl version --client
+Client Version: v1.36.5+k3s1
+Kustomize Version: v5.8.1
+
+$ kubectl exec deploy/db -- psql --version
+psql (PostgreSQL) 16.15 (Debian 16.15-1.pgdg13+2)
+
+$ duckdb --version
+/bin/bash: line 1: duckdb: command not found

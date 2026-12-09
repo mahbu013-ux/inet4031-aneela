@@ -1,0 +1,5 @@
+# Rebuilt by run_all.sh from the fixed seed; too big to be worth committing.
+data/generated.csv
+output/raw.csv
+output/*.partial
+__pycache__/

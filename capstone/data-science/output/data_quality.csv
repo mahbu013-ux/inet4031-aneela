@@ -1,0 +1,17 @@
+check,value,requirement,pass
+row_count,11449,>= 10000,True
+min_created_at,2026-07-10T00:46:27+00:00,,True
+max_created_at,2026-12-06T19:07:23+00:00,,True
+days_covered,149.8,>= 90,True
+distinct_categories,5,,True
+closed_rows,11303,,True
+closed_rows_missing_resolved_at,0,= 0,True
+open_rows_with_resolved_at,0,= 0,True
+negative_resolution_times,0,= 0,True
+null_count_id,0,= 0,True
+null_count_title,0,= 0,True
+null_count_category,0,= 0,True
+null_count_status,0,= 0,True
+null_count_description,0,= 0,True
+null_count_created_at,0,= 0,True
+null_count_resolved_at,146,open rows only,True

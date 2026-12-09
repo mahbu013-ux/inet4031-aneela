@@ -1,0 +1,1 @@
+2026-12-09 14:35:33 backed up db-20261209-143529.dump (8.0K, 1 table(s)), keeping the newest 12

@@ -1,0 +1,6 @@
+category,closed_incidents,median_hours,p90_hours
+logins_access,1792,1.5,4.27
+printers_labels,2270,3.92,13.6
+scanners_handhelds,3442,5.87,21.42
+dispatch_app,2440,10.51,44.7
+network,1359,17.82,76.96

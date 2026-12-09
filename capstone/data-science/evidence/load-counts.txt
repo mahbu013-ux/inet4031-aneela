@@ -1,0 +1,2 @@
+2026-12-09 14:35:52 UTC incidents rows before=0 after=11449 expected=11449
+2026-12-09 14:35:57 UTC incidents rows before=11449 after=11449 expected=11449
