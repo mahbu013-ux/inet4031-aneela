@@ -37,11 +37,15 @@ else
   else
     bad "the newest backup is $age seconds old, which is more than 15 minutes (is cron running?)"
   fi
-  if kubectl exec -i deploy/db -- pg_restore --list < "$newest" 2>/dev/null | grep -q ' TABLE DATA '; then
+  # Copy it into the pod rather than streaming it over `kubectl exec -i`, which hangs on this VM.
+  pod="$(kubectl get pod -l app=db -o jsonpath='{.items[0].metadata.name}' 2>/dev/null || true)"
+  if [ -n "$pod" ] && timeout 120 kubectl cp "$newest" "$pod:/tmp/check.dump" >/dev/null 2>&1 \
+     && timeout 120 kubectl exec "$pod" -- pg_restore --list /tmp/check.dump 2>/dev/null | grep -q ' TABLE DATA '; then
     ok "the newest backup is readable and contains table data"
   else
     bad "the newest backup cannot be read, or contains no table data"
   fi
+  [ -n "$pod" ] && kubectl exec "$pod" -- rm -f /tmp/check.dump >/dev/null 2>&1
 fi
 
 # 4. Cron runs the backup.

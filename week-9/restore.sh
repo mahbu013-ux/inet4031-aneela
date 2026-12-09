@@ -18,7 +18,12 @@ if [ -z "$FILE" ] || [ ! -s "$FILE" ]; then
 fi
 
 echo "Restoring from $FILE"
-kubectl exec -i deploy/db -- sh -c 'pg_restore -U "$POSTGRES_USER" -d "$POSTGRES_DB" --clean --if-exists --no-owner --exit-on-error' < "$FILE"
+# Copy the file into the pod and restore from there. Streaming it over `kubectl exec -i`
+# hangs on this VM once the dump is a few hundred KB.
+POD="$(kubectl get pod -l app=db -o jsonpath='{.items[0].metadata.name}')"
+kubectl cp "$FILE" "$POD:/tmp/restore.dump" >/dev/null
+kubectl exec "$POD" -- sh -c 'pg_restore -U "$POSTGRES_USER" -d "$POSTGRES_DB" --clean --if-exists --no-owner --exit-on-error /tmp/restore.dump'
+kubectl exec "$POD" -- rm -f /tmp/restore.dump
 
 echo "Restore finished. Rows now:"
 "$(dirname "$0")/sql.sh"

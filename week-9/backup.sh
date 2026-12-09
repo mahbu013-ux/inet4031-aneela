@@ -37,15 +37,27 @@ FILE="$BACKUPS/db-$(date +%Y%m%d-%H%M%S).dump"
 PARTIAL="$FILE.partial"
 trap 'rm -f "$PARTIAL"' EXIT
 
-# Dump to a temporary name first, so a half-written file never looks like a backup.
-kubectl exec deploy/db -- sh -c 'pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" --format=custom' > "$PARTIAL"
+# Dump to a file inside the pod, check it there, then copy it out. Nothing is streamed into
+# the pod: on this VM `kubectl exec -i ... < dump` hangs once the dump is a few hundred KB,
+# and a hung run held the lock for 9 hours. timeout makes a stuck kubectl fail instead.
+POD="$(kubectl get pod -l app=db -o jsonpath='{.items[0].metadata.name}')"
+IN_POD=/tmp/backup.dump
+timeout 120 kubectl exec "$POD" -- sh -c "pg_dump -U \"\$POSTGRES_USER\" -d \"\$POSTGRES_DB\" --format=custom -f $IN_POD"
 
 # Check it before keeping it. A file you cannot read is not a backup, and a dump
 # of an empty database must not replace the good ones.
-listing="$(kubectl exec -i deploy/db -- pg_restore --list < "$PARTIAL")"
+listing="$(timeout 120 kubectl exec "$POD" -- pg_restore --list "$IN_POD")"
 tables="$(printf '%s\n' "$listing" | grep -c ' TABLE DATA ' || true)"
 if [ "$tables" -eq 0 ]; then
   log "SKIPPED: the database has no tables, so the existing backups are kept as they are"
+  exit 1
+fi
+
+# Copy to a temporary name first, so a half-copied file never looks like a backup.
+timeout 120 kubectl cp "$POD:$IN_POD" "$PARTIAL" >/dev/null
+kubectl exec "$POD" -- rm -f "$IN_POD"
+if [ ! -s "$PARTIAL" ]; then
+  log "FAILED: copying the dump out of the pod produced an empty file"
   exit 1
 fi
 
