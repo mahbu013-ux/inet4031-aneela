@@ -1,8 +1,8 @@
 # inet4031
 
-Course work for INET 4031: a Flask ticket app (`week-3`, `week-4`) running in a k3s cluster
+INET 4031: a Flask ticket app (`week-3`, `week-4`) running in a k3s cluster
 with Postgres, Prometheus, backups and a load-test gate (`week-5` to `week-10`), plus the
-data-science capstone (`capstone/data-science`).
+week-11kickoff (`week-11kickoff`).
 
 ## How to run this
 
